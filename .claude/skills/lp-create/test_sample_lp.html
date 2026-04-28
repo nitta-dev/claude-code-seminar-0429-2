@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クラウド経費精算サービス | BeartailX</title>
+<style>
+:root {
+  --color-primary-50:  #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a5f;
+  --color-accent-50:  #fff7ed;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+  --color-accent-rgb: 249, 115, 22;
+  --color-neutral-50:  #f9fafb;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-200: #e5e7eb;
+  --color-neutral-300: #d1d5db;
+  --color-neutral-400: #9ca3af;
+  --color-neutral-500: #6b7280;
+  --color-neutral-600: #4b5563;
+  --color-neutral-700: #374151;
+  --color-neutral-800: #1f2937;
+  --color-neutral-900: #111827;
+  --font-size-hero:  clamp(2.25rem, 5.5vw, 3.5rem);
+  --font-size-h1:    clamp(1.875rem, 4vw, 2.75rem);
+  --font-size-h2:    clamp(1.5rem, 3vw, 2.125rem);
+  --font-size-h3:    clamp(1.25rem, 2vw, 1.625rem);
+  --font-size-h4:    clamp(1.0625rem, 1.5vw, 1.25rem);
+  --font-size-body:  clamp(0.9375rem, 1.1vw, 1.0625rem);
+  --font-size-small: clamp(0.8125rem, 0.9vw, 0.875rem);
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:   0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.04);
+  --shadow-lg:   0 10px 25px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+  --max-width:   1120px;
+  --content-width: 720px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+               "BIZ UDPGothic", "Yu Gothic Medium", "Yu Gothic",
+               -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: var(--font-size-body);
+  line-height: 1.8;
+  color: var(--color-neutral-700);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "palt";
+}
+
+h1, h2, h3, h4 {
+  color: var(--color-neutral-900);
+  font-feature-settings: "palt";
+  letter-spacing: 0.02em;
+  word-break: auto-phrase;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--space-6); }
+
+/* === ヒーロー === */
+.hero {
+  min-height: 85vh;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: var(--space-20) var(--space-6);
+  background: linear-gradient(160deg, #1e40af 0%, #1e3a8a 40%, #172554 100%);
+  color: #fff; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(59,130,246,0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(147,197,253,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero__content { max-width: var(--content-width); position: relative; z-index: 1; }
+.hero__label {
+  display: inline-block; font-size: var(--font-size-small); font-weight: 600;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 100px; padding: 6px 20px; margin-bottom: var(--space-6);
+  letter-spacing: 0.05em;
+}
+.hero__title {
+  font-size: var(--font-size-hero); font-weight: 800;
+  line-height: 1.3; margin-bottom: var(--space-6);
+  color: #fff;
+}
+.hero__subtitle {
+  font-size: var(--font-size-h4); opacity: 0.85;
+  line-height: 1.8; margin-bottom: var(--space-10);
+  max-width: 600px; margin-left: auto; margin-right: auto;
+}
+
+/* === ボタン === */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: var(--font-size-body); font-weight: 600;
+  padding: 16px 32px; border-radius: var(--radius-sm); border: none;
+  cursor: pointer; text-decoration: none; transition: all 0.25s ease; min-height: 48px;
+}
+.btn--accent {
+  background: var(--color-accent-500); color: #fff;
+  box-shadow: 0 2px 8px rgba(var(--color-accent-rgb), 0.25);
+}
+.btn--accent:hover {
+  background: var(--color-accent-600); transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(var(--color-accent-rgb), 0.35);
+}
+.btn--large { font-size: var(--font-size-h4); padding: 18px 40px; border-radius: var(--radius-md); }
+.btn--outline-white { background: transparent; border: 1.5px solid rgba(255,255,255,0.5); color: #fff; }
+.btn--outline-white:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+.hero__buttons { display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap; }
+.btn-note { display: block; margin-top: var(--space-3); font-size: var(--font-size-small); opacity: 0.6; }
+.btn-note--dark { color: var(--color-neutral-500); opacity: 1; }
+
+/* === 実績バー === */
+.trust-bar {
+  display: flex; justify-content: center; gap: var(--space-10);
+  flex-wrap: wrap; padding: var(--space-10) var(--space-6);
+  border-bottom: 1px solid var(--color-neutral-100);
+}
+.trust-item { text-align: center; }
+.trust-item__num {
+  font-size: var(--font-size-h2); font-weight: 800; color: var(--color-primary-600);
+  line-height: 1.2;
+}
+.trust-item__label { font-size: var(--font-size-small); color: var(--color-neutral-500); margin-top: var(--space-1); }
+
+/* === ロゴ帯 === */
+.logo-bar {
+  padding: var(--space-8) var(--space-6); text-align: center;
+  background: var(--color-neutral-50); border-bottom: 1px solid var(--color-neutral-100);
+}
+.logo-bar__label {
+  font-size: var(--font-size-small); color: var(--color-neutral-400);
+  margin-bottom: var(--space-6); letter-spacing: 0.08em;
+}
+.logo-bar__grid {
+  display: flex; justify-content: center; align-items: center;
+  gap: var(--space-8); flex-wrap: wrap; max-width: 800px; margin: 0 auto;
+}
+.logo-placeholder {
+  width: 120px; height: 40px; background: var(--color-neutral-200);
+  border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600; color: var(--color-neutral-400);
+  letter-spacing: 0.1em;
+}
+
+/* === セクション共通 === */
+.section { padding: var(--space-20) var(--space-6); }
+.section--gray { background: var(--color-neutral-50); }
+.section__header {
+  text-align: center; max-width: var(--content-width);
+  margin: 0 auto var(--space-12);
+}
+.section__title {
+  font-size: var(--font-size-h2); font-weight: 800;
+  margin-bottom: var(--space-3);
+}
+.section__subtitle { font-size: var(--font-size-body); color: var(--color-neutral-500); line-height: 1.8; }
+
+/* === 課題提起 === */
+.pain-list { max-width: var(--content-width); margin: 0 auto; }
+.pain-item {
+  display: flex; align-items: flex-start; gap: var(--space-4);
+  padding: var(--space-6) 0; border-bottom: 1px solid var(--color-neutral-100);
+}
+.pain-item:last-child { border-bottom: none; }
+.pain-icon {
+  width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%;
+  background: #fef2f2; display: flex; align-items: center; justify-content: center;
+}
+.pain-icon svg { width: 20px; height: 20px; stroke: #dc2626; fill: none; stroke-width: 2; stroke-linecap: round; }
+.pain-text { font-size: var(--font-size-h4); color: var(--color-neutral-700); line-height: 1.7; padding-top: 6px; }
+
+/* === 2カラム === */
+.two-col {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--space-16); align-items: center; max-width: var(--max-width); margin: 0 auto;
+}
+.two-col__visual {
+  border-radius: var(--radius-lg); background: var(--color-neutral-100);
+  aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+  color: var(--color-neutral-400); font-size: var(--font-size-small);
+  border: 1px solid var(--color-neutral-200);
+}
+.two-col__body h3 { font-size: var(--font-size-h2); font-weight: 800; margin-bottom: var(--space-4); }
+.two-col__body p { color: var(--color-neutral-600); margin-bottom: var(--space-6); }
+.two-col__body .btn { margin-top: var(--space-2); }
+
+/* === カード === */
+.card-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6); max-width: var(--max-width); margin: 0 auto;
+}
+.card {
+  background: #fff; border-radius: var(--radius-lg); padding: var(--space-8);
+  border: 1px solid var(--color-neutral-100);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.card__icon {
+  width: 52px; height: 52px; border-radius: var(--radius-md);
+  background: var(--color-primary-50);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: var(--space-4);
+}
+.card__icon svg { width: 24px; height: 24px; stroke: var(--color-primary-600); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.card__title { font-size: var(--font-size-h4); font-weight: 700; margin-bottom: var(--space-3); }
+.card__text { color: var(--color-neutral-500); line-height: 1.7; font-size: var(--font-size-body); }
+
+/* === 中間CTA === */
+.mid-cta { text-align: center; padding: var(--space-12) var(--space-6); }
+
+/* === お客様の声 === */
+.voice-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6); max-width: var(--max-width); margin: 0 auto;
+}
+.voice {
+  background: #fff; border-radius: var(--radius-lg); padding: var(--space-8);
+  border: 1px solid var(--color-neutral-100);
+}
+.voice__stars { color: #f59e0b; font-size: 14px; letter-spacing: 2px; margin-bottom: var(--space-4); }
+.voice__text {
+  font-size: var(--font-size-body); line-height: 1.9;
+  color: var(--color-neutral-700); margin-bottom: var(--space-6);
+}
+.voice__author { display: flex; align-items: center; gap: var(--space-3); }
+.voice__avatar {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  background: var(--color-primary-50);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: var(--font-size-small); color: var(--color-primary-600);
+}
+.voice__name { font-weight: 600; font-size: var(--font-size-body); }
+.voice__role { font-size: var(--font-size-small); color: var(--color-neutral-500); }
+
+/* === FAQ === */
+.faq-list { max-width: var(--content-width); margin: 0 auto; }
+.faq-list details { border-bottom: 1px solid var(--color-neutral-200); }
+.faq-list summary {
+  font-size: var(--font-size-h4); font-weight: 600; cursor: pointer;
+  padding: var(--space-6) var(--space-10) var(--space-6) 0;
+  position: relative; list-style: none; color: var(--color-neutral-800);
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: '+'; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  font-size: 1.25rem; font-weight: 400; color: var(--color-neutral-400);
+  width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--color-neutral-50);
+}
+.faq-list details[open] summary::after { content: '\2212'; }
+.faq-list details p {
+  padding: 0 0 var(--space-6); color: var(--color-neutral-600); line-height: 1.9;
+}
+
+/* === CTA最終 === */
+.final-cta {
+  text-align: center; padding: var(--space-24) var(--space-6);
+  background: linear-gradient(160deg, #1e40af 0%, #1e3a8a 100%);
+  color: #fff; border-radius: var(--radius-xl); margin: var(--space-16) var(--space-6);
+}
+.final-cta__title { font-size: var(--font-size-h1); font-weight: 800; margin-bottom: var(--space-4); color: #fff; }
+.final-cta__text {
+  font-size: var(--font-size-body); opacity: 0.8; margin-bottom: var(--space-8);
+  max-width: 520px; margin-left: auto; margin-right: auto; line-height: 1.8;
+}
+.final-cta .btn-note { color: rgba(255,255,255,0.5); }
+
+/* === フッター === */
+.footer {
+  background: var(--color-neutral-900); color: var(--color-neutral-400);
+  padding: var(--space-12) var(--space-6); text-align: center; font-size: var(--font-size-small);
+}
+.footer__links { display: flex; justify-content: center; gap: var(--space-6); flex-wrap: wrap; margin-bottom: var(--space-6); }
+.footer a { color: var(--color-neutral-400); text-decoration: none; }
+.footer a:hover { color: #fff; }
+.footer__company { margin-bottom: var(--space-2); color: var(--color-neutral-500); }
+.footer__copy { color: var(--color-neutral-600); }
+
+/* === レスポンシブ === */
+@media (max-width: 768px) {
+  .two-col { grid-template-columns: 1fr; gap: var(--space-8); }
+  .card-grid, .voice-grid { grid-template-columns: 1fr; }
+  .trust-bar { gap: var(--space-6); }
+  .hero__buttons { flex-direction: column; align-items: center; }
+}
+@media (max-width: 640px) {
+  .section { padding: var(--space-12) var(--space-4); }
+  .hero { min-height: 75vh; padding: var(--space-12) var(--space-4); }
+  .logo-placeholder { width: 100px; height: 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 1. ヒーロー ===== -->
+<section class="hero">
+  <div class="hero__content">
+    <span class="hero__label">中小企業のための経費精算クラウド</span>
+    <h1 class="hero__title">経費精算にかかる時間を<br>80%削減する</h1>
+    <p class="hero__subtitle">レシートを撮るだけで、入力・承認・仕訳まで自動化。<br>経理も、申請する社員も、全員の手間が減ります。</p>
+    <div class="hero__buttons">
+      <a href="#contact" class="btn btn--accent btn--large">まずは無料で試してみる</a>
+      <a href="#features" class="btn btn--outline-white">機能を詳しく見る</a>
+    </div>
+    <span class="btn-note">クレジットカード不要 ・ 30秒で開始 ・ いつでも解約OK</span>
+  </div>
+</section>
+
+<!-- ===== 実績数字 ===== -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <div class="trust-item__num">300社以上</div>
+    <div class="trust-item__label">導入企業</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-item__num">98%</div>
+    <div class="trust-item__label">継続率</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-item__num">80%</div>
+    <div class="trust-item__label">作業時間削減</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-item__num">4.8 / 5.0</div>
+    <div class="trust-item__label">利用者満足度</div>
+  </div>
+</div>
+
+<!-- ===== ロゴ帯 ===== -->
+<div class="logo-bar">
+  <p class="logo-bar__label">導入企業（一部）</p>
+  <div class="logo-bar__grid">
+    <!-- 画像を差し替え: 取引先のロゴ画像に変更してください -->
+    <div class="logo-placeholder">LOGO</div>
+    <div class="logo-placeholder">LOGO</div>
+    <div class="logo-placeholder">LOGO</div>
+    <div class="logo-placeholder">LOGO</div>
+    <div class="logo-placeholder">LOGO</div>
+  </div>
+</div>
+
+<!-- ===== 3. 課題提起 ===== -->
+<section class="section">
+  <div class="section__header">
+    <h2 class="section__title">こんなお悩みはありませんか？</h2>
+  </div>
+  <div class="pain-list">
+    <div class="pain-item">
+      <div class="pain-icon">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>
+      <p class="pain-text">月末の経費精算に丸1日取られて、本来の仕事に手がつかない</p>
+    </div>
+    <div class="pain-item">
+      <div class="pain-icon">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>
+      <p class="pain-text">紙のレシートを1枚ずつ手入力。ミスが出るたびに差し戻しが発生する</p>
+    </div>
+    <div class="pain-item">
+      <div class="pain-icon">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>
+      <p class="pain-text">承認フローが属人的で、担当者が不在だと処理が止まってしまう</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. 解決策 ===== -->
+<section class="section section--gray">
+  <div class="two-col container">
+    <div class="two-col__body">
+      <h3>撮るだけで、経費精算が終わる</h3>
+      <p>スマホでレシートを撮影するだけで、AI-OCRが金額・日付・店名を自動認識。仕訳も自動で振り分けます。承認はスマホからワンタップ。会計ソフトへの連携もボタン1つで完了します。</p>
+      <p>経理担当者も、申請する社員も、承認する管理職も。関わる全員の手間が減ります。</p>
+      <a href="#contact" class="btn btn--accent">詳しい機能を見る</a>
+    </div>
+    <!-- 画像を差し替え: サービスのスクリーンショットや利用イメージに変更してください -->
+    <div class="two-col__visual">サービス画面のイメージ</div>
+  </div>
+</section>
+
+<!-- ===== 5. 特徴・強み ===== -->
+<section id="features" class="section">
+  <div class="section__header">
+    <h2 class="section__title">選ばれる3つの理由</h2>
+    <p class="section__subtitle">中小企業に特化した設計で、導入したその日から使えます</p>
+  </div>
+  <div class="card-grid container">
+    <div class="card">
+      <div class="card__icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      </div>
+      <h3 class="card__title">撮るだけで入力完了</h3>
+      <p class="card__text">AI-OCRがレシートの金額・日付・店名を99.2%の精度で自動認識。手入力の手間から解放されます。</p>
+    </div>
+    <div class="card">
+      <div class="card__icon">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h3 class="card__title">承認がワンタップ</h3>
+      <p class="card__text">スマホ通知で承認依頼が届き、内容を確認してタップするだけ。外出先でも処理が止まりません。</p>
+    </div>
+    <div class="card">
+      <div class="card__icon">
+        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </div>
+      <h3 class="card__title">会計ソフトとそのまま連携</h3>
+      <p class="card__text">freee・マネーフォワード・弥生会計など主要ソフトに対応。二重入力の手間がゼロになります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 中間CTA ===== -->
+<div class="mid-cta">
+  <a href="#contact" class="btn btn--accent btn--large">無料トライアルを始める</a>
+  <span class="btn-note btn-note--dark">初期費用0円 ・ 最短5分で導入</span>
+</div>
+
+<!-- ===== 6. お客様の声 ===== -->
+<section class="section section--gray">
+  <div class="section__header">
+    <h2 class="section__title">導入企業の声</h2>
+    <p class="section__subtitle">規模も業種も異なる企業で、同じ効果を実感いただいています</p>
+  </div>
+  <div class="voice-grid container">
+    <!-- お客様の声を差し替え: 実際のお客様のコメント・お名前に変更してください -->
+    <div class="voice">
+      <div class="voice__stars">★★★★★</div>
+      <p class="voice__text">「月末の経費精算に2日かかっていたのが、半日で終わるようになりました。経理担当が『もう元には戻れない』と言っています」</p>
+      <div class="voice__author">
+        <div class="voice__avatar">T</div>
+        <div>
+          <div class="voice__name">田中 太郎</div>
+          <div class="voice__role">株式会社サンプル 管理部長</div>
+        </div>
+      </div>
+    </div>
+    <div class="voice">
+      <div class="voice__stars">★★★★★</div>
+      <p class="voice__text">「営業30人分の交通費精算だけでも大変でしたが、導入後は申請ミスが激減。差し戻しがほぼゼロになりました」</p>
+      <div class="voice__author">
+        <div class="voice__avatar">S</div>
+        <div>
+          <div class="voice__name">鈴木 花子</div>
+          <div class="voice__role">ABC商事株式会社 経理課長</div>
+        </div>
+      </div>
+    </div>
+    <div class="voice">
+      <div class="voice__stars">★★★★★</div>
+      <p class="voice__text">「10名の小さな会社ですが、ITに詳しくなくても初日から使えました。マニュアルなしで導入できたのは初めてです」</p>
+      <div class="voice__author">
+        <div class="voice__avatar">Y</div>
+        <div>
+          <div class="voice__name">山田 一郎</div>
+          <div class="voice__role">有限会社山田工務店 代表取締役</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. FAQ ===== -->
+<section class="section">
+  <div class="section__header">
+    <h2 class="section__title">よくあるご質問</h2>
+  </div>
+  <div class="faq-list">
+    <details name="faq">
+      <summary>料金はいくらですか？</summary>
+      <p>月額1,980円/ユーザーからご利用いただけます。10名以下の企業向けに無料プランもご用意しています。詳しくはお問い合わせください。</p>
+    </details>
+    <details name="faq">
+      <summary>導入にどのくらい時間がかかりますか？</summary>
+      <p>アカウント作成から初回利用まで最短5分です。会計ソフトとの連携設定を含めても、通常1営業日以内に完了します。</p>
+    </details>
+    <details name="faq">
+      <summary>今使っている会計ソフトと連携できますか？</summary>
+      <p>freee、マネーフォワードクラウド、弥生会計、勘定奉行など主要な会計ソフトに対応しています。CSVでの汎用連携も可能です。</p>
+    </details>
+    <details name="faq">
+      <summary>電子帳簿保存法に対応していますか？</summary>
+      <p>はい。JIIMA認証を取得しており、電子帳簿保存法のスキャナ保存要件を満たしています。税務調査時のデータ提出にも対応しています。</p>
+    </details>
+    <details name="faq">
+      <summary>途中で解約できますか？</summary>
+      <p>はい。管理画面からいつでも解約でき、違約金は一切ありません。解約前にデータのエクスポートも可能です。</p>
+    </details>
+  </div>
+</section>
+
+<!-- ===== 9. 最終CTA ===== -->
+<div class="final-cta" id="contact">
+  <h2 class="final-cta__title">経費精算の手間から<br>解放されませんか？</h2>
+  <p class="final-cta__text">まずは30日間、無料でお試しください。<br>導入サポートも無料でお付けします。</p>
+  <a href="#" class="btn btn--accent btn--large">30日間の無料トライアルを始める</a>
+  <!-- フォーム送信先を差し替え: href="#" を実際の申込ページURLに変更してください -->
+  <span class="btn-note">クレジットカード不要 ・ いつでも解約OK</span>
+</div>
+
+<!-- ===== 10. フッター ===== -->
+<footer class="footer">
+  <div class="footer__links">
+    <a href="#">会社概要</a>
+    <a href="#">プライバシーポリシー</a>
+    <a href="#">利用規約</a>
+    <a href="#">特定商取引法に基づく表記</a>
+    <a href="#">お問い合わせ</a>
+  </div>
+  <p class="footer__company">BeartailX株式会社 ・ 東京都千代田区丸の内1-1-1</p>
+  <p class="footer__copy">&copy; 2026 BeartailX Inc.</p>
+</footer>
+
+</body>
+</html>
